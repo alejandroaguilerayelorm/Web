@@ -73,36 +73,44 @@ export function Navbar({ lang, onChangeLang, content }: NavbarProps) {
           ))}
         </nav>
 
-        {/* Zone 3: Language selector + primary action */}
-        <div className="flex items-center gap-3 shrink-0">
+        {/* Zone 3: Minimalist language selector + contact action */}
+        <div className="flex items-center gap-4 shrink-0">
           <div
             role="group"
             aria-label="Selector de idioma"
-            className="flex items-center rounded-md border border-[#CFE0E8] bg-[#F4FAFB] p-0.5"
+            className="flex items-center gap-1.5"
           >
-            {(['es', 'en'] as const).map((code) => {
+            {(['es', 'en'] as const).map((code, index) => {
               const active = lang === code;
               return (
-                <button
-                  key={code}
-                  type="button"
-                  onClick={() => onChangeLang(code)}
-                  aria-pressed={active}
-                  className={`min-h-[30px] rounded px-2.5 text-xs font-semibold tracking-wide uppercase transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#008B94] ${
-                    active
-                      ? 'bg-white text-[#0B2540] shadow-xs'
-                      : 'text-[#3B556E] hover:text-[#0B2540]'
-                  }`}
-                >
-                  {code}
-                </button>
+                <div key={code} className="flex items-center gap-1.5">
+                  {index > 0 && (
+                    <span className="select-none text-xs text-[#C4D5E0]" aria-hidden="true">
+                      /
+                    </span>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => onChangeLang(code)}
+                    aria-pressed={active}
+                    className={`cursor-pointer py-1 text-xs tracking-[0.08em] uppercase transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#008B94] ${
+                      active
+                        ? 'font-bold text-[#0B2540]'
+                        : 'font-medium text-[#7E94A8] hover:text-[#0B2540]'
+                    }`}
+                  >
+                    {code}
+                  </button>
+                </div>
               );
             })}
           </div>
 
+          <span className="hidden h-4 w-px bg-[#DCE7ED] lg:block" aria-hidden="true" />
+
           <a
             href="#contacto"
-            className="hidden items-center justify-center rounded-md bg-[#0B2540] px-4 py-2 text-xs font-semibold text-white transition-colors duration-150 hover:bg-[#006E76] whitespace-nowrap shrink-0 lg:inline-flex focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#008B94]"
+            className="hidden items-center justify-center rounded border border-[#0B2540]/20 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-[#0B2540] transition-colors duration-150 hover:border-[#008B94] hover:text-[#006E76] whitespace-nowrap shrink-0 lg:inline-flex focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#008B94]"
           >
             {content.nav.contact}
           </a>
