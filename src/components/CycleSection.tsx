@@ -58,7 +58,7 @@ export function CycleSection({ content }: CycleSectionProps) {
   return (
     <section
       id="ciclo"
-      className="scroll-mt-16 bg-white py-16 sm:py-20 lg:py-24"
+      className="scroll-mt-16 bg-white py-12 sm:py-14 lg:py-16"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="mx-auto max-w-2xl text-center">

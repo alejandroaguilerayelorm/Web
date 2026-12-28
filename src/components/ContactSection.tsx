@@ -10,7 +10,7 @@ export function ContactSection({ content }: ContactSectionProps) {
   return (
     <section
       id="contacto"
-      className="scroll-mt-16 bg-[#0B2540] py-16 sm:py-20"
+      className="scroll-mt-16 bg-[#0B2540] py-12 sm:py-14 lg:py-16"
     >
       <div className="mx-auto max-w-5xl px-5 sm:px-8">
         <div className="flex flex-col items-center gap-2 border-y border-white/15 py-6 text-center">

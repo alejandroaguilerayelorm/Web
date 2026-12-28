@@ -37,13 +37,24 @@ export function Navbar({ lang, onChangeLang, content }: NavbarProps) {
       }`}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-5 sm:px-8 lg:gap-8">
-        {/* Zone 1: Single-line brand wordmark */}
+        {/* Zone 1: Two-tone brand wordmark */}
         <a
           href="#inicio"
           onClick={handleLinkClick}
-          className="font-display text-lg font-bold tracking-[0.06em] text-[#0B2540] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#008B94]"
+          aria-label={content.brand}
+          className="font-display inline-flex items-baseline gap-[0.26em] text-[22px] font-extrabold leading-none tracking-[0.025em] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#008B94]"
         >
-          {content.brand}
+          {(() => {
+            const [first, ...rest] = content.brand.split(' ');
+            return (
+              <>
+                <span className="text-[#067380]">{first}</span>
+                {rest.length > 0 && (
+                  <span className="text-[#0A2136]">{rest.join(' ')}</span>
+                )}
+              </>
+            );
+          })()}
         </a>
 
         {/* Zone 2: Primary navigation links (desktop) */}

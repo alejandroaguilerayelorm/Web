@@ -9,6 +9,7 @@ import { ContactSection } from './components/ContactSection';
 import { CycleSection } from './components/CycleSection';
 import { HeroPillars } from './components/HeroPillars';
 import { Navbar } from './components/Navbar';
+import { PurposeSection } from './components/PurposeSection';
 import { SolutionsSection } from './components/SolutionsSection';
 import { type Language, SITE_CONTENT } from './content/siteContent';
 
@@ -41,6 +42,7 @@ export default function App() {
       <Navbar lang={lang} onChangeLang={setLang} content={content} />
       <main>
         <HeroPillars content={content} />
+        <PurposeSection content={content} />
         <CapabilitiesSection content={content} />
         <SolutionsSection content={content} />
         <CycleSection content={content} />

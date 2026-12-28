@@ -17,6 +17,7 @@ export type CapabilityId =
 export type CycleStepId = 'measure' | 'analyze' | 'anticipate' | 'optimize' | 'verify';
 export type OutcomeId = 'economic' | 'biological' | 'environmental';
 export type SolutionId = 'feeding' | 'fines' | 'caligus' | 'microalgae' | 'srs';
+export type PurposeItemId = 'vision' | 'mission' | 'inspiration' | 'motivation';
 
 export interface SiteContent {
   meta: {
@@ -49,6 +50,14 @@ export interface SiteContent {
       title: string;
       keywords: string;
       description: string;
+    }>;
+  };
+  purpose: {
+    title: string;
+    items: Array<{
+      id: PurposeItemId;
+      title: string;
+      text: string;
     }>;
   };
   capabilities: {
@@ -187,6 +196,31 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
           keywords: 'Prevención · Biodiversidad · Sostenibilidad',
           description:
             'Comprensión integrada del entorno marino para favorecer una operación preventiva y responsable.',
+        },
+      ],
+    },
+    purpose: {
+      title: 'Construyendo el futuro de la acuicultura',
+      items: [
+        {
+          id: 'vision',
+          title: 'Visión',
+          text: 'Una Acuicultura Global más eficiente, rentable y sostenible.',
+        },
+        {
+          id: 'mission',
+          title: 'Misión',
+          text: 'Desarrollamos tecnología e inteligencia artificial para anticipar desafíos, optimizar los recursos y proteger la vida marina.',
+        },
+        {
+          id: 'inspiration',
+          title: 'Inspiración',
+          text: 'Crecer en equilibrio con la Flora y Fauna Marina.',
+        },
+        {
+          id: 'motivation',
+          title: 'Motivación',
+          text: 'Innovar para generar valor. Cuidar para asegurar el futuro a la humanidad.',
         },
       ],
     },
@@ -460,6 +494,31 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
           keywords: 'Prevention · Biodiversity · Sustainability',
           description:
             'Integrated understanding of the marine ecosystem to enable preventive and responsible operations.',
+        },
+      ],
+    },
+    purpose: {
+      title: 'Building the future of aquaculture',
+      items: [
+        {
+          id: 'vision',
+          title: 'Vision',
+          text: 'A more efficient, profitable, and sustainable Global Aquaculture.',
+        },
+        {
+          id: 'mission',
+          title: 'Mission',
+          text: 'We develop technology and artificial intelligence to anticipate challenges, optimize resources, and protect marine life.',
+        },
+        {
+          id: 'inspiration',
+          title: 'Inspiration',
+          text: 'Growing in balance with Marine Flora and Fauna.',
+        },
+        {
+          id: 'motivation',
+          title: 'Motivation',
+          text: 'Innovating to create value. Caring to secure humanity’s future.',
         },
       ],
     },

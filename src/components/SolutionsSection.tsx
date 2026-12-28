@@ -7,7 +7,7 @@ interface SolutionsSectionProps {
 
 export function SolutionsSection({ content }: SolutionsSectionProps) {
   return (
-    <section id="soluciones" className="scroll-mt-16 bg-[#F4FAFB] py-16 sm:py-20 lg:py-24">
+    <section id="soluciones" className="scroll-mt-16 bg-[#F4FAFB] py-12 sm:py-14 lg:py-16">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="mx-auto max-w-3xl text-center">
           <h2 className="text-balance text-[clamp(1.75rem,3vw,2.4rem)] font-bold tracking-[-0.02em] text-[#0B2540]">
