@@ -169,7 +169,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
     hero: {
       kicker: 'Ingeniería e inteligencia artificial para la acuicultura global',
       title: 'Inteligencia Aplicada\nAcuicultura Global',
-      subtitle: 'Transformamos información en decisiones que generan valor.',
+      subtitle: 'Transformamos datos Acuícolas en información útil para la toma de decisiones.',
       imageAlt:
         'Fiordo en Noruega cerca de Melbu entre montañas con neblina, cielo nublado y un centro de cultivo sobre aguas calmas.',
     },
@@ -467,7 +467,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
     hero: {
       kicker: 'Engineering and artificial intelligence for global aquaculture',
       title: 'Applied Intelligence\nGlobal Aquaculture',
-      subtitle: 'We turn information into decisions that create value.',
+      subtitle: 'We turn aquaculture data into useful information for decision-making.',
       imageAlt:
         'Norwegian fjord near Melbu framed by misty mountains, overcast sky, and an aquaculture site on calm waters.',
     },
