@@ -31,7 +31,7 @@ function OutcomeIcon({ id }: { id: OutcomeId }) {
 
 function CoreIcon({ id }: { id: 'analyze' | 'predict' | 'decide' }) {
   const props = {
-    className: 'h-7 w-7 text-[#008B94]',
+    className: 'h-6 w-6 text-[#008B94]',
     strokeWidth: 1.75,
     'aria-hidden': true as const,
   };
@@ -125,17 +125,17 @@ export function IntegratedSystemDiagram({
       </div>
 
       {/* Middle tier: Integrated Aquaculture Intelligence System */}
-      <div className="rounded-lg border border-[#CFE4E9] bg-[#E8F6F8] px-5 py-6 sm:px-8 sm:py-8">
-        <h3 className="text-center font-display text-lg font-bold tracking-[-0.015em] text-[#0B2540] sm:text-xl">
+      <div className="mx-auto max-w-lg rounded-lg border border-[#CFE4E9] bg-[#E8F6F8] px-4 py-3.5 sm:px-5 sm:py-4">
+        <h3 className="text-center font-display text-lg font-bold tracking-[-0.015em] text-[#0B2540]">
           {data.title}
         </h3>
-        <div className="mt-6 grid grid-cols-1 divide-y divide-[#C4DFE5] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+        <div className="mt-3 grid grid-cols-1 divide-y divide-[#C4DFE5] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           {data.core.map((item) => (
-            <div key={item.id} className="flex flex-col items-center px-4 py-4 text-center sm:py-1">
-              <div className="mb-3 flex h-16 w-16 items-center justify-center rounded-full border-2 border-[#008B94] bg-white">
+            <div key={item.id} className="flex flex-col items-center px-2 py-2.5 text-center sm:py-0.5">
+              <div className="mb-1.5 flex h-12 w-12 items-center justify-center rounded-full border-2 border-[#008B94] bg-white">
                 <CoreIcon id={item.id} />
               </div>
-              <span className="font-display text-sm font-semibold text-[#0B2540]">
+              <span className="font-display text-sm font-semibold text-[#0B2540] whitespace-nowrap">
                 {item.label}
               </span>
             </div>
