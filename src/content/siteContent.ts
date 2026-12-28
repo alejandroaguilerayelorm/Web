@@ -27,6 +27,7 @@ export interface SiteContent {
   contactPhone: string;
   brand: string;
   nav: {
+    valueProposition: string;
     pillars: string;
     capabilities: string;
     cycle: string;
@@ -147,6 +148,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
     contactPhone: '+56 9 85005884',
     brand: 'AY TECH',
     nav: {
+      valueProposition: 'Propuesta de Valor',
       pillars: 'Pilares',
       capabilities: 'Capacidades Tecnológicas',
       cycle: 'Ciclo de Mejora Continua',
@@ -419,6 +421,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
     contactPhone: '+56 9 85005884',
     brand: 'AY TECH',
     nav: {
+      valueProposition: 'Value Proposition',
       pillars: 'Pillars',
       capabilities: 'Technological Capabilities',
       cycle: 'Continuous Improvement Cycle',

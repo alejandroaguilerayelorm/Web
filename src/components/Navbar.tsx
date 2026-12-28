@@ -20,6 +20,7 @@ export function Navbar({ lang, onChangeLang, content }: NavbarProps) {
   }, []);
 
   const navLinks = [
+    { href: '#inicio', label: content.nav.valueProposition },
     { href: '#capacidades', label: content.nav.capabilities },
     { href: '#soluciones', label: content.nav.solutions },
     { href: '#ciclo', label: content.nav.cycle },
@@ -48,13 +49,13 @@ export function Navbar({ lang, onChangeLang, content }: NavbarProps) {
         {/* Zone 2: Primary navigation links (desktop) */}
         <nav
           aria-label="Principal"
-          className="hidden items-center gap-7 md:flex lg:gap-8"
+          className="hidden items-center lg:flex lg:gap-5 xl:gap-7"
         >
           {navLinks.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="relative text-sm font-medium text-[#23496D] transition-colors duration-150 hover:text-[#006E76] whitespace-nowrap shrink-0 after:absolute after:inset-x-0 after:-bottom-1 after:h-px after:origin-left after:scale-x-0 after:bg-[#008B94] after:transition-transform after:duration-200 hover:after:scale-x-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#008B94]"
+              className="relative text-[13px] font-medium text-[#23496D] transition-colors duration-150 hover:text-[#006E76] whitespace-nowrap shrink-0 xl:text-sm after:absolute after:inset-x-0 after:-bottom-1 after:h-px after:origin-left after:scale-x-0 after:bg-[#008B94] after:transition-transform after:duration-200 hover:after:scale-x-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#008B94]"
             >
               {item.label}
             </a>
@@ -90,7 +91,7 @@ export function Navbar({ lang, onChangeLang, content }: NavbarProps) {
 
           <a
             href="#contacto"
-            className="hidden items-center justify-center rounded-md bg-[#0B2540] px-4 py-2 text-xs font-semibold text-white transition-colors duration-150 hover:bg-[#006E76] whitespace-nowrap shrink-0 md:inline-flex focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#008B94]"
+            className="hidden items-center justify-center rounded-md bg-[#0B2540] px-4 py-2 text-xs font-semibold text-white transition-colors duration-150 hover:bg-[#006E76] whitespace-nowrap shrink-0 lg:inline-flex focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#008B94]"
           >
             {content.nav.contact}
           </a>
@@ -101,7 +102,7 @@ export function Navbar({ lang, onChangeLang, content }: NavbarProps) {
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
             aria-label={menuOpen ? content.nav.menuClose : content.nav.menuOpen}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-md text-[#0B2540] transition-colors hover:bg-[#E8F6F8] md:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#008B94]"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-md text-[#0B2540] transition-colors hover:bg-[#E8F6F8] lg:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#008B94]"
           >
             {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -113,7 +114,7 @@ export function Navbar({ lang, onChangeLang, content }: NavbarProps) {
         <nav
           id="mobile-menu"
           aria-label="Navegación móvil"
-          className="border-t border-[#DCE7ED] bg-white px-5 pb-6 pt-3 md:hidden"
+          className="border-t border-[#DCE7ED] bg-white px-5 pb-6 pt-3 lg:hidden"
         >
           <div className="flex flex-col divide-y divide-[#EAF2F6]">
             {navLinks.map((item) => (
