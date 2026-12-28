@@ -1,0 +1,4 @@
+---
+deployment:
+  tasks:
+    - /bin/cp -a dist/. "$HOME/public_html/"
