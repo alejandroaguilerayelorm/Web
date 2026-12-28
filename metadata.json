@@ -1,0 +1,6 @@
+{
+  "name": "AY TECH",
+  "description": "Ingeniería e inteligencia artificial aplicada a la acuicultura global. Transformamos información en decisiones que generan valor.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,141 @@
+import { Menu, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import type { Language, SiteContent } from '../content/siteContent';
+
+interface NavbarProps {
+  lang: Language;
+  onChangeLang: (lang: Language) => void;
+  content: SiteContent;
+}
+
+export function Navbar({ lang, onChangeLang, content }: NavbarProps) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 24);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const navLinks = [
+    { href: '#capacidades', label: content.nav.capabilities },
+    { href: '#soluciones', label: content.nav.solutions },
+    { href: '#ciclo', label: content.nav.cycle },
+  ];
+
+  const handleLinkClick = () => setMenuOpen(false);
+
+  return (
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-200 ${
+        scrolled || menuOpen
+          ? 'border-b border-[#DCE7ED] bg-white/95 backdrop-blur-md'
+          : 'border-b border-transparent bg-white/80 backdrop-blur-sm'
+      }`}
+    >
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-5 sm:px-8 lg:gap-8">
+        {/* Zone 1: Single-line brand wordmark */}
+        <a
+          href="#inicio"
+          onClick={handleLinkClick}
+          className="font-display text-lg font-bold tracking-[0.06em] text-[#0B2540] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#008B94]"
+        >
+          {content.brand}
+        </a>
+
+        {/* Zone 2: Primary navigation links (desktop) */}
+        <nav
+          aria-label="Principal"
+          className="hidden items-center gap-7 md:flex lg:gap-8"
+        >
+          {navLinks.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="relative text-sm font-medium text-[#23496D] transition-colors duration-150 hover:text-[#006E76] whitespace-nowrap shrink-0 after:absolute after:inset-x-0 after:-bottom-1 after:h-px after:origin-left after:scale-x-0 after:bg-[#008B94] after:transition-transform after:duration-200 hover:after:scale-x-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#008B94]"
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        {/* Zone 3: Language selector + primary action */}
+        <div className="flex items-center gap-3 shrink-0">
+          <div
+            role="group"
+            aria-label="Selector de idioma"
+            className="flex items-center rounded-md border border-[#CFE0E8] bg-[#F4FAFB] p-0.5"
+          >
+            {(['es', 'en'] as const).map((code) => {
+              const active = lang === code;
+              return (
+                <button
+                  key={code}
+                  type="button"
+                  onClick={() => onChangeLang(code)}
+                  aria-pressed={active}
+                  className={`min-h-[30px] rounded px-2.5 text-xs font-semibold tracking-wide uppercase transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#008B94] ${
+                    active
+                      ? 'bg-white text-[#0B2540] shadow-xs'
+                      : 'text-[#3B556E] hover:text-[#0B2540]'
+                  }`}
+                >
+                  {code}
+                </button>
+              );
+            })}
+          </div>
+
+          <a
+            href="#contacto"
+            className="hidden items-center justify-center rounded-md bg-[#0B2540] px-4 py-2 text-xs font-semibold text-white transition-colors duration-150 hover:bg-[#006E76] whitespace-nowrap shrink-0 md:inline-flex focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#008B94]"
+          >
+            {content.nav.contact}
+          </a>
+
+          <button
+            type="button"
+            onClick={() => setMenuOpen((prev) => !prev)}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            aria-label={menuOpen ? content.nav.menuClose : content.nav.menuOpen}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-md text-[#0B2540] transition-colors hover:bg-[#E8F6F8] md:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#008B94]"
+          >
+            {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile drawer */}
+      {menuOpen && (
+        <nav
+          id="mobile-menu"
+          aria-label="Navegación móvil"
+          className="border-t border-[#DCE7ED] bg-white px-5 pb-6 pt-3 md:hidden"
+        >
+          <div className="flex flex-col divide-y divide-[#EAF2F6]">
+            {navLinks.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={handleLinkClick}
+                className="flex min-h-[44px] items-center text-[15px] font-medium text-[#0B2540] transition-colors hover:text-[#006E76]"
+              >
+                {item.label}
+              </a>
+            ))}
+          </div>
+          <a
+            href="#contacto"
+            onClick={handleLinkClick}
+            className="mt-4 flex min-h-[44px] w-full items-center justify-center rounded-md bg-[#0B2540] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#006E76]"
+          >
+            {content.nav.contact}
+          </a>
+        </nav>
+      )}
+    </header>
+  );
+}
