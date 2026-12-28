@@ -1,0 +1,54 @@
+name: Publicar AY TECH
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: aytech-produccion
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+
+      - name: Compilar web
+        run: |
+          npm pkg set 'devDependencies.esbuild=^0.28.2'
+          npm install --ignore-scripts --no-audit --no-fund
+          npm run build
+          test -s dist/index.html
+
+      - name: Preparar publicacion
+        run: |
+          release="$RUNNER_TEMP/aytech-release"
+          if git show-ref --verify --quiet refs/remotes/origin/produccion; then
+            git worktree add --detach "$release" origin/produccion
+            git -C "$release" switch -c produccion
+          else
+            git worktree add --detach "$release" HEAD
+            git -C "$release" switch --orphan produccion
+          fi
+          git -C "$release" rm -r --ignore-unmatch dist
+          mkdir -p "$release/dist"
+          cp -a dist/. "$release/dist/"
+          printf '%s\n' '---' 'deployment:' '  tasks:' '    - /bin/cp -a dist/. "$HOME/public_html/"' > "$release/.cpanel.yml"
+          git -C "$release" config user.name 'github-actions[bot]'
+          git -C "$release" config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git -C "$release" add -f dist .cpanel.yml
+          if ! git -C "$release" diff --cached --quiet; then
+            git -C "$release" commit -m "Publicar AY TECH"
+          fi
+          git -C "$release" push origin HEAD:produccion
