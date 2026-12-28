@@ -160,7 +160,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
       title: 'Inteligencia Aplicada\nAcuicultura Global',
       subtitle: 'Transformamos información en decisiones que generan valor.',
       imageAlt:
-        'Fiordo patagónico con montañas nevadas sobre el agua y salmones nadando libremente entre flora marina bajo la superficie.',
+        'Fiordo en Noruega cerca de Melbu entre montañas con neblina, cielo nublado y un centro de cultivo sobre aguas calmas.',
     },
     pillars: {
       ariaLabel: 'Pilares estratégicos',
@@ -432,7 +432,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
       title: 'Applied Intelligence\nGlobal Aquaculture',
       subtitle: 'We turn information into decisions that create value.',
       imageAlt:
-        'Patagonian fjord with snow-capped peaks above water and wild salmon swimming freely among marine kelp beneath the surface.',
+        'Norwegian fjord near Melbu framed by misty mountains, overcast sky, and an aquaculture site on calm waters.',
     },
     pillars: {
       ariaLabel: 'Core pillars',
