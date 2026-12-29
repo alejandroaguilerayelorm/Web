@@ -332,7 +332,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
         'Cardumen de salmones nadando libremente entre algas en aguas cristalinas de un fiordo.',
       statusLabel: 'En desarrollo',
       integratedSystem: {
-        title: 'Sistema integrado de inteligencia acuícola',
+        title: 'Sistema Integrado de Inteligencia Acuícola',
         outcomes: [
           { id: 'economic', label: 'Valor Económico' },
           { id: 'biological', label: 'Valor Biológico' },

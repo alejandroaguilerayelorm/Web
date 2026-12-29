@@ -125,7 +125,7 @@ export function IntegratedSystemDiagram({
       </div>
 
       {/* Middle tier: Integrated Aquaculture Intelligence System */}
-      <div className="mx-auto max-w-lg rounded-lg border border-[#CFE4E9] bg-[#E8F6F8] px-4 py-3.5 sm:px-5 sm:py-4">
+      <div className="mx-auto max-w-lg rounded-lg border border-[#DCE7ED] bg-[#F4FAFB] px-4 py-3.5 sm:px-5 sm:py-4">
         <h3 className="text-center font-display text-lg font-bold tracking-[-0.015em] text-[#0B2540]">
           {data.title}
         </h3>
@@ -182,7 +182,7 @@ export function IntegratedSystemDiagram({
               className={`group flex flex-col items-center rounded-t-md px-3 py-4 text-center transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#008B94] ${
                 idx === 4 ? 'col-span-2 sm:col-span-1' : ''
               } ${
-                isActive ? 'bg-[#E8F6F8]' : 'hover:bg-[#F4FAFB]'
+                isActive ? 'bg-[#F4FAFB]' : 'hover:bg-[#F4FAFB]/60'
               }`}
             >
               <div className="mb-2.5 flex h-9 items-center justify-center transition-transform duration-150 group-hover:-translate-y-0.5">

@@ -20,7 +20,7 @@ interface CycleSectionProps {
 function StepIcon({ id, active }: { id: CycleStepId; active: boolean }) {
   const props = {
     className: `h-7 w-7 transition-colors duration-200 ${
-      active ? 'text-white' : 'text-[#008B94]'
+      active ? 'text-[#0B2540]' : 'text-[#008B94]'
     }`,
     strokeWidth: 1.75,
     'aria-hidden': true as const,
@@ -93,8 +93,8 @@ export function CycleSection({ content }: CycleSectionProps) {
                         aria-pressed={isActive}
                         className={`flex h-24 w-24 shrink-0 flex-col items-center justify-center gap-1 rounded-full border-2 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#008B94] md:h-28 md:w-28 lg:h-[100px] lg:w-[100px] xl:h-[112px] xl:w-[112px] ${
                           isActive
-                            ? 'border-[#0B2540] bg-[#0B2540] text-white'
-                            : 'border-[#008B94] bg-white text-[#0B2540] hover:bg-[#E8F6F8]'
+                            ? 'border-[#0B2540] bg-[#F4FAFB] text-[#0B2540]'
+                            : 'border-[#008B94] bg-white text-[#0B2540] hover:bg-[#F4FAFB]/70'
                         }`}
                       >
                         <StepIcon id={step.id} active={isActive} />
@@ -158,7 +158,7 @@ export function CycleSection({ content }: CycleSectionProps) {
                         isLast ? 'col-span-2 justify-center' : ''
                       } ${
                         isActive
-                          ? 'border-[#0B2540] bg-[#0B2540] text-white'
+                          ? 'border-[#0B2540] bg-[#F4FAFB] text-[#0B2540]'
                           : 'border-[#008B94] bg-white text-[#0B2540]'
                       }`}
                     >
@@ -226,7 +226,7 @@ export function CycleSection({ content }: CycleSectionProps) {
                     onClick={() => setActiveOutcomeId(outcome.id)}
                     aria-pressed={isActive}
                     className={`group flex cursor-pointer flex-col items-center px-3 py-4 text-center transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#008B94] sm:py-2 sm:first:rounded-l-md sm:last:rounded-r-md ${
-                      isActive ? 'bg-[#E8F6F8]/80' : 'hover:bg-[#F4FAFB]'
+                      isActive ? 'bg-[#F4FAFB]' : 'hover:bg-[#F4FAFB]/60'
                     }`}
                   >
                     <div className="mb-2.5 flex h-9 items-center justify-center transition-transform duration-150 group-hover:-translate-y-0.5">
