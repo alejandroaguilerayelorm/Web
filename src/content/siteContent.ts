@@ -1,10 +1,10 @@
 /**
- * Contenido editable de la página web corporativa de AY TECH (ES / EN).
+ * Contenido editable de la página web corporativa de AY TECH (ES / EN / NB).
  * Modifica los textos y datos de contacto directamente en este archivo
  * antes de compilar la versión estática para alojamiento web (p. ej. HostGator).
  */
 
-export type Language = 'es' | 'en';
+export type Language = 'es' | 'en' | 'nb';
 
 export type PillarId = 'productivity' | 'biology' | 'environment';
 export type CapabilityId =
@@ -149,9 +149,9 @@ export interface SiteContent {
 export const SITE_CONTENT: Record<Language, SiteContent> = {
   es: {
     meta: {
-      title: 'AY TECH — Inteligencia aplicada a la acuicultura',
+      title: 'AY TECH — Inteligencia Aplicada a la Acuicultura Global',
       description:
-        'AY TECH: ingeniería e inteligencia artificial aplicada a la acuicultura global. Transformamos información en decisiones que generan valor.',
+        'AY TECH SpA en Puerto Montt, Chile: inteligencia artificial, visión artificial, hardware, software, robótica y monitoreo autónomo para la acuicultura.',
     },
     contactEmail: 'alejandro@aytechspa.com',
     contactPhone: '+56 9 85005884',
@@ -447,9 +447,9 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
   },
   en: {
     meta: {
-      title: 'AY TECH — Intelligence applied to aquaculture',
+      title: 'AY TECH — Intelligence Applied to Global Aquaculture',
       description:
-        'AY TECH: engineering and artificial intelligence applied to global aquaculture. We turn information into decisions that create value.',
+        'AY TECH SpA in Puerto Montt, Chile: artificial intelligence, computer vision, hardware, software, robotics, and autonomous monitoring for aquaculture.',
     },
     contactEmail: 'alejandro@aytechspa.com',
     contactPhone: '+56 9 85005884',
@@ -741,6 +741,301 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
     footer: {
       tagline: 'Engineering and artificial intelligence applied to global aquaculture.',
       rights: '© 2026 AY TECH. All rights reserved.',
+    },
+  },
+  nb: {
+    meta: {
+      title: 'AY TECH — Anvendt intelligens for global akvakultur',
+      description:
+        'AY TECH SpA i Puerto Montt, Chile: kunstig intelligens, datasyn, maskinvare, programvare, robotikk og autonom overvåking for akvakultur.',
+    },
+    contactEmail: 'alejandro@aytechspa.com',
+    contactPhone: '+56 9 85005884',
+    brand: 'AY TECH',
+    nav: {
+      valueProposition: 'Verdiforslag',
+      pillars: 'Pilarer',
+      capabilities: 'Teknologiske kapasiteter',
+      cycle: 'Kontinuerlig forbedringssyklus',
+      solutions: 'Løsninger',
+      contact: 'Kontakt',
+      menuOpen: 'Åpne meny',
+      menuClose: 'Lukk meny',
+    },
+    hero: {
+      kicker: 'Ingeniørkunst og kunstig intelligens for global akvakultur',
+      title: 'Anvendt intelligens for\nglobal akvakultur',
+      subtitle: 'Vi gjør akvakulturdata om til nyttig informasjon for beslutningstaking.',
+      imageAlt:
+        'Norsk fjord nær Melbu omkranset av tåkete fjell, overskyet himmel og et oppdrettsanlegg på stille vann.',
+    },
+    pillars: {
+      ariaLabel: 'Strategiske pilarer',
+      items: [
+        {
+          id: 'productivity',
+          title: 'Produktivitet',
+          keywords: 'Effektivitet · Kostnader · Lønnsomhet',
+          description:
+            'Optimalisert ressursbruk og objektiv støtte til operative beslutninger i felt.',
+        },
+        {
+          id: 'biology',
+          title: 'Biologi',
+          keywords: 'Helse · Velferd · Overlevelse',
+          description:
+            'Kontinuerlig oppmerksomhet på fiskehelse, fiskevelferd og risikoforebygging.',
+        },
+        {
+          id: 'environment',
+          title: 'Miljø',
+          keywords: 'Forebygging · Biologisk mangfold · Bærekraft',
+          description:
+            'Ansvarlig overvåking av det marine miljøet og reduksjon av fôrtap.',
+        },
+      ],
+    },
+    purpose: {
+      title: 'Vi bygger fremtidens akvakultur.',
+      items: [
+        {
+          id: 'vision',
+          title: 'Visjon',
+          text: 'En mer effektiv, lønnsom og bærekraftig global akvakultur.',
+        },
+        {
+          id: 'mission',
+          title: 'Misjon',
+          text: 'Vi utvikler teknologi og kunstig intelligens for å forutse utfordringer, optimalisere ressurser og beskytte marint liv.',
+        },
+        {
+          id: 'inspiration',
+          title: 'Inspirasjon',
+          text: 'Å vokse i balanse med marin flora og fauna.',
+        },
+        {
+          id: 'motivation',
+          title: 'Motivasjon',
+          text: 'Å innovere for å skape verdi. Å ta vare på for å sikre fremtiden for menneskeheten.',
+        },
+      ],
+    },
+    capabilities: {
+      title: 'Teknologiske kapasiteter',
+      subtitle:
+        'Vi integrerer ulike teknologiske disipliner og data for å løse virkelige utfordringer.',
+      hint: 'Velg en kapasitet for å se teknisk fokus.',
+      items: [
+        {
+          id: 'ai',
+          title: 'Kunstig intelligens',
+          description:
+            'Trening av KI-modeller for å identifisere mønstre, avdekke sammenhenger og trekke slutninger fra produksjons-, biologiske og miljødata.',
+        },
+        {
+          id: 'vision',
+          title: 'Datasyn',
+          description:
+            'Bilde- og videobehandling for kontinuerlig deteksjon, klassifisering og kvantifisering av biologiske og fysiske variabler.',
+        },
+        {
+          id: 'models',
+          title: 'Prediktive og preskriptive modeller',
+          description:
+            'Modellering rettet mot å estimere risikoscenarier og gi anbefalinger for forebyggende beslutninger.',
+        },
+        {
+          id: 'monitoring',
+          title: 'Autonom overvåking',
+          description:
+            'Integrasjon av maskinvare og programvare for automatisert datainnsamling og kontinuerlig overvåking av oppdrettsmiljøet.',
+        },
+        {
+          id: 'hardware',
+          title: 'Maskinvareteknikk og robotikk',
+          description:
+            'Design og integrasjon av elektroniske systemer, robotikk og sensorer tilpasset akvakulturmiljøer.',
+        },
+        {
+          id: 'software',
+          title: 'Programvareutvikling',
+          description:
+            'Design av dataarkitekturer og grensesnitt for å integrere, håndtere og visualisere informasjon som støtter operativ og teknisk ledelse.',
+        },
+      ],
+    },
+    cycle: {
+      title: 'Kontinuerlig forbedringssyklus',
+      subtitle:
+        'Fra data til beslutninger, og fra beslutninger til målbare resultater.',
+      returnLabel: 'Tilbakemelding',
+      outcomesHeading: 'Forventede resultater',
+      steps: [
+        {
+          id: 'measure',
+          label: 'Måle',
+          description:
+            'Innhente produksjons-, biologiske og miljødata.',
+        },
+        {
+          id: 'analyze',
+          label: 'Analysere',
+          description:
+            'Integrere data og identifisere mønstre.',
+        },
+        {
+          id: 'anticipate',
+          label: 'Forutsi',
+          description:
+            'Estimere utviklingen av variabler og forutse risikoer.',
+        },
+        {
+          id: 'optimize',
+          label: 'Optimalisere',
+          description:
+            'Anbefale justeringer og forebyggende tiltak.',
+        },
+        {
+          id: 'verify',
+          label: 'Verifisere',
+          description:
+            'Evaluere resultater og gi tilbakemelding til systemet.',
+        },
+      ],
+      outcomes: [
+        {
+          id: 'economic',
+          label: 'Økonomisk verdi',
+          description: 'Produksjonseffektivitet, reduserte tap og lavere kostnader.',
+        },
+        {
+          id: 'biological',
+          label: 'Biologisk verdi',
+          description: 'Fiskehelse og fiskevelferd.',
+        },
+        {
+          id: 'environmental',
+          label: 'Miljøverdi',
+          description: 'Effektiv ressursbruk og mindre påvirkning på marine økosystemer.',
+        },
+      ],
+    },
+    solutions: {
+      title: 'Løsninger',
+      subtitle:
+        'Vi ønsker å integrere våre teknologiske løsninger og produksjons-, biologiske og miljødata i ett samlet intelligenssystem for akvakultur for å forutse risikoer, optimalisere prosesser og forbedre beslutningstaking.',
+      bannerAlt:
+        'Laksestim som svømmer fritt over tang i klart, kaldt fjordvann.',
+      statusLabel: 'Under utvikling',
+      integratedSystem: {
+        title: 'Integrert intelligenssystem for akvakultur',
+        outcomes: [
+          { id: 'economic', label: 'Økonomisk verdi' },
+          { id: 'biological', label: 'Biologisk verdi' },
+          { id: 'environmental', label: 'Miljøverdi' },
+        ],
+        core: [
+          { id: 'analyze', label: 'Analysere' },
+          { id: 'predict', label: 'Forutsi' },
+          { id: 'decide', label: 'Støtte beslutninger' },
+        ],
+        inputs: [
+          { id: 'caligus', title: 'Caligus-larver', subtitle: 'Overvåkingsnettverk' },
+          { id: 'srs', title: 'SRS', subtitle: 'Overvåkingsnettverk' },
+          { id: 'fines', title: 'Finpartikler og knuste pellets', subtitle: 'Fôrkvalitet' },
+          { id: 'microalgae', title: 'FAN', subtitle: 'Overvåkingsnettverk' },
+          { id: 'feeding', title: 'Smart fôring', subtitle: 'Fôringsatferd' },
+        ],
+      },
+      items: [
+        {
+          id: 'caligus',
+          index: '01',
+          title: 'Caligus-larver',
+          focus: 'Helseovervåking',
+          description:
+            'Autonomt og samtidig overvåkingsnettverk på tvers av flere oppdrettsanlegg for å kvantifisere konsentrasjon og fordeling av Caligus-larver i vannsøylen og forutse infeksjonsrisiko i regional skala.',
+        },
+        {
+          id: 'srs',
+          index: '02',
+          title: 'SRS',
+          focus: 'Biologisk forvaltning',
+          description:
+            'Autonomt og samtidig overvåkingsnettverk på tvers av flere oppdrettsanlegg, ved bruk av miljø-DNA-analyse (eDNA) i sjøvann og prediktive modeller for å vurdere SRS-risiko i regional skala.',
+        },
+        {
+          id: 'fines',
+          index: '03',
+          title: 'Finpartikler og knuste pellets',
+          focus: 'Fôrkvalitet',
+          description:
+            'Overvåking av pelletshastighet og -integritet for å optimalisere transporten og redusere nedbrytning av fôret.',
+        },
+        {
+          id: 'microalgae',
+          index: '04',
+          title: 'FAN',
+          focus: 'Miljøforebygging',
+          description:
+            'Autonomt og samtidig overvåkingsnettverk på tvers av flere oppdrettsanlegg for å identifisere, kvantifisere og vurdere fordelingen av mikroalger i vannsøylen og forutse risiko for skadelige algeoppblomstringer i regional skala.',
+        },
+        {
+          id: 'feeding',
+          index: '05',
+          title: 'Smart fôring',
+          focus: 'Operativ effektivitet',
+          description:
+            'System utviklet for å analysere fôringsatferd og miljøforhold for å støtte rettidige beslutninger om fôrtildeling.',
+        },
+      ],
+    },
+    contact: {
+      title: 'Kontakt',
+      subtitle:
+        'La oss sammen utvikle løsninger for dine produksjons-, helse- og miljøutfordringer.',
+      bgAlt: 'Rolig fjord ved daggry med stille vann og snødekte fjelltopper.',
+      details: {
+        emailLabel: 'Direkte e-post',
+        locationLabel: 'Driftsbase',
+        locationValue: 'Puerto Montt, Chile',
+        scopeLabel: 'Fokus',
+        scopeValue: 'Ingeniørkunst, datasyn og anvendt KI',
+      },
+      form: {
+        nameLabel: 'Navn',
+        namePlaceholder: 'Ditt navn',
+        organizationLabel: 'Organisasjon',
+        organizationPlaceholder: 'Selskap eller institusjon',
+        emailLabel: 'E-post',
+        emailPlaceholder: 'navn@selskap.no',
+        topicLabel: 'Tema',
+        topics: [
+          { value: 'colaboracion', label: 'Teknisk samarbeid' },
+          { value: 'soluciones', label: 'Forespørsel om løsninger under utvikling' },
+          { value: 'ingenieria', label: 'Maskinvare, programvare eller KI' },
+          { value: 'otro', label: 'Annen henvendelse' },
+        ],
+        messageLabel: 'Melding',
+        messagePlaceholder: 'Beskriv kort utfordringen eller henvendelsen din.',
+        submitButton: 'Klargjør melding',
+        validationError: 'Fyll ut navn, e-post og melding.',
+        invalidEmail: 'Skriv inn en gyldig e-postadresse.',
+        privacyNote:
+          'Dette er et statisk nettsted: meldingen formateres lokalt for å sendes via e-postprogrammet ditt eller kopieres.',
+        preparedTitle: 'Meldingen er klar til sending',
+        preparedDescription:
+          'Ettersom nettstedet kjører uten backend-server eller database, kan du åpne e-postappen din ferdig utfylt eller kopiere teksten nedenfor.',
+        openMailClient: 'Åpne e-postapp',
+        copyMessage: 'Kopier tekst',
+        copiedMessage: 'Kopiert',
+        resetForm: 'Rediger melding',
+        mailSubjectPrefix: 'AY TECH Netthenvendelse',
+      },
+    },
+    footer: {
+      tagline: 'Ingeniørkunst og kunstig intelligens anvendt på global akvakultur.',
+      rights: '© 2026 AY TECH. Alle rettigheter forbeholdt.',
     },
   },
 };

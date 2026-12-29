@@ -59,7 +59,7 @@ export function Navbar({ lang, onChangeLang, content }: NavbarProps) {
 
         {/* Zone 2: Primary navigation links (desktop) */}
         <nav
-          aria-label="Principal"
+          aria-label={lang === 'nb' ? 'Hovedmeny' : lang === 'en' ? 'Primary' : 'Principal'}
           className="hidden items-center lg:flex lg:gap-5 xl:gap-7"
         >
           {navLinks.map((item) => (
@@ -73,34 +73,48 @@ export function Navbar({ lang, onChangeLang, content }: NavbarProps) {
           ))}
         </nav>
 
-        {/* Zone 3: Minimalist language selector + contact action */}
+        {/* Zone 3: Minimalist crawlable language links + contact action */}
         <div className="flex items-center gap-4 shrink-0">
           <div
-            role="group"
-            aria-label="Selector de idioma"
+            role="navigation"
+            aria-label={
+              lang === 'nb'
+                ? 'Språkvelger'
+                : lang === 'en'
+                  ? 'Language selector'
+                  : 'Selector de idioma'
+            }
             className="flex items-center gap-1.5"
           >
-            {(['es', 'en'] as const).map((code, index) => {
-              const active = lang === code;
+            {(
+              [
+                { code: 'es', label: 'ES', href: '/' },
+                { code: 'en', label: 'EN', href: '/en/' },
+                { code: 'nb', label: 'NO', href: '/no/' },
+              ] as const
+            ).map((item, index) => {
+              const active = lang === item.code;
               return (
-                <div key={code} className="flex items-center gap-1.5">
+                <div key={item.code} className="flex items-center gap-1.5">
                   {index > 0 && (
                     <span className="select-none text-xs text-[#C4D5E0]" aria-hidden="true">
                       /
                     </span>
                   )}
-                  <button
-                    type="button"
-                    onClick={() => onChangeLang(code)}
-                    aria-pressed={active}
+                  <a
+                    href={item.href}
+                    hrefLang={item.code}
+                    lang={item.code}
+                    aria-current={active ? 'page' : undefined}
+                    onClick={() => onChangeLang(item.code)}
                     className={`cursor-pointer py-1 text-xs tracking-[0.08em] uppercase transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#008B94] ${
                       active
                         ? 'font-bold text-[#0B2540]'
                         : 'font-medium text-[#7E94A8] hover:text-[#0B2540]'
                     }`}
                   >
-                    {code}
-                  </button>
+                    {item.label}
+                  </a>
                 </div>
               );
             })}

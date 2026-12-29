@@ -13,14 +13,31 @@ import { PurposeSection } from './components/PurposeSection';
 import { SolutionsSection } from './components/SolutionsSection';
 import { type Language, SITE_CONTENT } from './content/siteContent';
 
-const STORAGE_KEY = 'aytech_lang';
+const LANG_PATHS: Record<Language, string> = {
+  es: 'https://aytechspa.com/',
+  en: 'https://aytechspa.com/en/',
+  nb: 'https://aytechspa.com/no/',
+};
 
 function getInitialLanguage(): Language {
   if (typeof window === 'undefined') {
     return 'es';
   }
-  const saved = window.localStorage.getItem(STORAGE_KEY);
-  return saved === 'en' ? 'en' : 'es';
+  const pathname = window.location.pathname.toLowerCase();
+  if (/^\/no(\/|$)/.test(pathname)) {
+    return 'nb';
+  }
+  if (/^\/en(\/|$)/.test(pathname)) {
+    return 'en';
+  }
+  const htmlLang = document.documentElement.lang.toLowerCase();
+  if (htmlLang.startsWith('nb') || htmlLang === 'no') {
+    return 'nb';
+  }
+  if (htmlLang.startsWith('en')) {
+    return 'en';
+  }
+  return 'es';
 }
 
 export default function App() {
@@ -28,13 +45,24 @@ export default function App() {
   const content = SITE_CONTENT[lang];
 
   useEffect(() => {
-    window.localStorage.setItem(STORAGE_KEY, lang);
     document.documentElement.lang = lang;
     document.title = content.meta.title;
-    const desc = document.querySelector('meta[name="description"]');
-    if (desc) {
-      desc.setAttribute('content', content.meta.description);
+    const setMeta = (selector: string, value: string) => {
+      const el = document.querySelector(selector);
+      if (el) {
+        el.setAttribute('content', value);
+      }
+    };
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) {
+      canonical.setAttribute('href', LANG_PATHS[lang]);
     }
+    setMeta('meta[name="description"]', content.meta.description);
+    setMeta('meta[property="og:url"]', LANG_PATHS[lang]);
+    setMeta('meta[property="og:title"]', content.meta.title);
+    setMeta('meta[property="og:description"]', content.meta.description);
+    setMeta('meta[name="twitter:title"]', content.meta.title);
+    setMeta('meta[name="twitter:description"]', content.meta.description);
   }, [lang, content.meta.title, content.meta.description]);
 
   return (
