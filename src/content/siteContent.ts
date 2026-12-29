@@ -169,7 +169,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
     hero: {
       kicker: 'Ingeniería e inteligencia artificial para la acuicultura global',
       title: 'Inteligencia Aplicada a la\nAcuicultura Global',
-      subtitle: 'Transformamos datos Acuícolas en información útil para la toma de decisiones.',
+      subtitle: 'Transformamos datos acuícolas en información útil para la toma de decisiones.',
       imageAlt:
         'Fiordo en Noruega cerca de Melbu entre montañas con neblina, cielo nublado y un centro de cultivo sobre aguas calmas.',
     },
@@ -200,7 +200,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
       ],
     },
     purpose: {
-      title: 'Construyendo Futuro para la Acuicultura',
+      title: 'Construyendo el futuro de la Acuicultura.',
       items: [
         {
           id: 'vision',
@@ -327,7 +327,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
     solutions: {
       title: 'Soluciones',
       subtitle:
-        'Buscamos integrar nuestras soluciones tecnológicas y los datos productivos, biológicos y ambientales en un único sistema de inteligencia acuícola para anticipar riesgos, optimizar procesos para la toma de decisiones.',
+        'Buscamos integrar nuestras soluciones tecnológicas y los datos productivos, biológicos y ambientales en un único sistema de inteligencia acuícola para anticipar riesgos, optimizar procesos y mejorar la toma de decisiones.',
       bannerAlt:
         'Cardumen de salmones nadando libremente entre algas en aguas cristalinas de un fiordo.',
       statusLabel: 'En desarrollo',
@@ -374,7 +374,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
           title: 'Fino Partido',
           focus: 'Calidad de insumo',
           description:
-            'Monitoreo de la velocidad e integridad del pellet para monitorear, controlar y optimizar su transporte y deterioro.',
+            'Monitoreo de la velocidad e integridad del pellet para optimizar su transporte y reducir el deterioro del alimento.',
         },
         {
           id: 'microalgae',
@@ -498,7 +498,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
       ],
     },
     purpose: {
-      title: 'Building the Future for Aquaculture',
+      title: 'Building the future of Aquaculture.',
       items: [
         {
           id: 'vision',
@@ -625,7 +625,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
     solutions: {
       title: 'Solutions',
       subtitle:
-        'We aim to integrate our technological solutions along with productive, biological, and environmental data into a single aquaculture intelligence system to anticipate risks and optimize processes for decision-making.',
+        'We aim to integrate our technological solutions along with productive, biological, and environmental data into a single aquaculture intelligence system to anticipate risks, optimize processes, and improve decision-making.',
       bannerAlt:
         'School of salmon swimming freely over marine kelp in clear cold fjord waters.',
       statusLabel: 'In development',
@@ -672,7 +672,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
           title: 'Fines & broken pellets',
           focus: 'Feed quality',
           description:
-            'Monitoring of pellet velocity and integrity to track, control, and optimize transport and degradation.',
+            'Monitoring of pellet velocity and integrity to optimize transport and reduce feed degradation.',
         },
         {
           id: 'microalgae',
