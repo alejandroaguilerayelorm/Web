@@ -52,8 +52,11 @@ function OutcomeIcon({ id }: { id: OutcomeId }) {
 
 export function CycleSection({ content }: CycleSectionProps) {
   const [activeStepId, setActiveStepId] = useState<CycleStepId>('measure');
+  const [activeOutcomeId, setActiveOutcomeId] = useState<OutcomeId>('economic');
   const activeStep =
     content.cycle.steps.find((s) => s.id === activeStepId) ?? content.cycle.steps[0];
+  const activeOutcome =
+    content.cycle.outcomes.find((o) => o.id === activeOutcomeId) ?? content.cycle.outcomes[0];
 
   return (
     <section
@@ -70,10 +73,10 @@ export function CycleSection({ content }: CycleSectionProps) {
           </p>
         </div>
 
-        {/* Diagram + 3 outcomes */}
-        <div className="mt-14 grid grid-cols-1 items-center gap-8 lg:grid-cols-[1.65fr_auto_1fr] lg:items-start lg:gap-6">
-          {/* Left: 5-step closed loop diagram */}
-          <div>
+        {/* Diagram + 3 outcomes with identically aligned description boxes */}
+        <div className="mt-14 grid grid-cols-1 gap-5 lg:grid-cols-[1.55fr_auto_1.05fr] lg:gap-x-6 lg:gap-y-5">
+          {/* Row 1, Col 1: 5-step closed loop diagram */}
+          <div className="lg:col-start-1 lg:row-start-1">
             {/* Desktop/tablet horizontal row with responsive pixel-aligned return loop */}
             <div className="hidden sm:block">
               <div className="flex items-center justify-between">
@@ -174,24 +177,25 @@ export function CycleSection({ content }: CycleSectionProps) {
               </div>
             </div>
 
-            {/* Selected step explanation */}
-            <div
-              aria-live="polite"
-              className="mt-5 rounded-md bg-[#F4FAFB] px-5 py-4 text-center sm:text-left"
-            >
-              <p className="text-sm leading-relaxed text-[#3B556E]">
-                <strong className="font-display font-semibold text-[#0B2540]">
-                  {activeStep.label}:
-                </strong>{' '}
-                {activeStep.description}
-              </p>
-            </div>
           </div>
 
-          {/* Arrow connecting Verificar to the three outcomes */}
+          {/* Row 2, Col 1: Selected step explanation */}
+          <div
+            aria-live="polite"
+            className="flex h-full items-center justify-center rounded-md bg-[#F4FAFB] px-4 py-3.5 text-center sm:justify-start sm:text-left lg:col-start-1 lg:row-start-2 lg:min-h-[84px]"
+          >
+            <p className="text-pretty text-sm leading-snug text-[#3B556E]">
+              <strong className="font-display font-semibold text-[#0B2540]">
+                {activeStep.label}:
+              </strong>{' '}
+              {activeStep.description}
+            </p>
+          </div>
+
+          {/* Row 1, Col 2: Arrow connecting Verificar to the three outcomes */}
           <div
             aria-hidden="true"
-            className="flex items-center justify-center lg:h-[100px] xl:h-[112px]"
+            className="my-2 flex items-center justify-center lg:col-start-2 lg:row-start-1 lg:my-0 lg:h-[100px] xl:h-[112px]"
           >
             <svg
               viewBox="0 0 40 32"
@@ -207,26 +211,47 @@ export function CycleSection({ content }: CycleSectionProps) {
             </svg>
           </div>
 
-          {/* Right: Three outcomes aligned with Verificar */}
-          <div className="lg:flex lg:h-[100px] lg:items-center xl:h-[112px]">
+          {/* Row 1, Col 3: Three selectable outcomes aligned with Verificar */}
+          <div className="lg:col-start-3 lg:row-start-1 lg:flex lg:h-[100px] lg:items-center xl:h-[112px]">
             <p className="mb-5 text-center text-xs font-semibold tracking-wide text-[#3B556E] lg:hidden">
               {content.cycle.outcomesHeading}
             </p>
             <div className="grid w-full grid-cols-1 divide-y divide-[#E4EDF2] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-              {content.cycle.outcomes.map((outcome) => (
-                <div
-                  key={outcome.id}
-                  className="flex flex-col items-center px-4 py-5 text-center sm:py-2"
-                >
-                  <div className="mb-3 flex h-10 items-center justify-center">
-                    <OutcomeIcon id={outcome.id} />
-                  </div>
-                  <h3 className="font-display text-sm font-bold leading-snug text-[#0B2540]">
-                    {outcome.label}
-                  </h3>
-                </div>
-              ))}
+              {content.cycle.outcomes.map((outcome) => {
+                const isActive = outcome.id === activeOutcomeId;
+                return (
+                  <button
+                    key={outcome.id}
+                    type="button"
+                    onClick={() => setActiveOutcomeId(outcome.id)}
+                    aria-pressed={isActive}
+                    className={`group flex cursor-pointer flex-col items-center px-3 py-4 text-center transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#008B94] sm:py-2 sm:first:rounded-l-md sm:last:rounded-r-md ${
+                      isActive ? 'bg-[#E8F6F8]/80' : 'hover:bg-[#F4FAFB]'
+                    }`}
+                  >
+                    <div className="mb-2.5 flex h-9 items-center justify-center transition-transform duration-150 group-hover:-translate-y-0.5">
+                      <OutcomeIcon id={outcome.id} />
+                    </div>
+                    <span className="font-display text-sm font-bold leading-snug text-[#0B2540]">
+                      {outcome.label}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
+          </div>
+
+          {/* Row 2, Col 3: Selected outcome explanation matching the cycle step box */}
+          <div
+            aria-live="polite"
+            className="flex h-full items-center justify-center rounded-md bg-[#F4FAFB] px-4 py-3.5 text-center sm:justify-start sm:text-left lg:col-start-3 lg:row-start-2 lg:min-h-[84px]"
+          >
+            <p className="text-pretty text-sm leading-snug text-[#3B556E]">
+              <strong className="font-display font-semibold text-[#0B2540]">
+                {activeOutcome.label}:
+              </strong>{' '}
+              {activeOutcome.description}
+            </p>
           </div>
         </div>
       </div>

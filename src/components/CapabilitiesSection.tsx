@@ -31,7 +31,7 @@ function CapabilityIcon({ id, active }: { id: CapabilityId; active: boolean }) {
 }
 
 export function CapabilitiesSection({ content }: CapabilitiesSectionProps) {
-  const [activeId, setActiveId] = useState<CapabilityId>('hardware');
+  const [activeId, setActiveId] = useState<CapabilityId>('ai');
   const activeItem =
     content.capabilities.items.find((item) => item.id === activeId) ??
     content.capabilities.items[0];

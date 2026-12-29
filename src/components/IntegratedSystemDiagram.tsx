@@ -211,10 +211,8 @@ export function IntegratedSystemDiagram({
               <h4 className="font-display text-base font-bold text-[#0B2540]">
                 {activeInput.title}
               </h4>
-              <p className="mt-0.5 text-xs font-medium text-[#3B556E]">
-                <span>{activeDetail.focus}</span>
-                <span aria-hidden="true" className="mx-1.5">·</span>
-                <span className="text-[#006E76]">{statusLabel}</span>
+              <p className="mt-0.5 text-xs font-medium text-[#006E76]">
+                {statusLabel}
               </p>
             </div>
             <span className="hidden h-8 w-px shrink-0 bg-[#C4DFE5] sm:block" aria-hidden="true" />

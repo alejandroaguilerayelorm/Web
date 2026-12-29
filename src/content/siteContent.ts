@@ -168,7 +168,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
     },
     hero: {
       kicker: 'Ingeniería e inteligencia artificial para la acuicultura global',
-      title: 'Inteligencia Aplicada\nAcuicultura Global',
+      title: 'Inteligencia Aplicada a la\nAcuicultura Global',
       subtitle: 'Transformamos datos Acuícolas en información útil para la toma de decisiones.',
       imageAlt:
         'Fiordo en Noruega cerca de Melbu entre montañas con neblina, cielo nublado y un centro de cultivo sobre aguas calmas.',
@@ -200,7 +200,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
       ],
     },
     purpose: {
-      title: 'Construyendo el futuro de la acuicultura',
+      title: 'Construyendo Futuro para la Acuicultura',
       items: [
         {
           id: 'vision',
@@ -231,47 +231,47 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
       hint: 'Selecciona una capacidad para ver su enfoque técnico.',
       items: [
         {
-          id: 'hardware',
-          title: 'Ingeniería de hardware',
+          id: 'ai',
+          title: 'Inteligencia Artificial',
           description:
-            'Diseño e integración de electrónica, adquisición de señales y sistemas robustos adaptados a entornos acuícolas.',
-        },
-        {
-          id: 'software',
-          title: 'Ingeniería de software',
-          description:
-            'Arquitecturas de datos, interfaces claras y herramientas de visualización diseñadas para equipos operativos y técnicos.',
+            'Entrenamiento de modelos de IA para identificar patrones, establecer relaciones y realizar inferencias a partir de datos productivos, biológicos y ambientales.',
         },
         {
           id: 'vision',
-          title: 'Visión artificial',
+          title: 'Visión Artificial',
           description:
-            'Procesamiento de imágenes y video para detectar, clasificar y cuantificar variables biológicas y físicas de forma continua.',
-        },
-        {
-          id: 'ai',
-          title: 'Inteligencia artificial',
-          description:
-            'Algoritmos de aprendizaje automático entrenados con datos del entorno marino para identificar patrones relevantes.',
+            'Procesamiento de imágenes y video para detectar, clasificar, cuantificar variables biológicas y físicas de forma continua.',
         },
         {
           id: 'models',
-          title: 'Modelos predictivos y prescriptivos',
+          title: 'Modelos Predictivos y Prescriptivos',
           description:
-            'Modelamiento orientado a estimar escenarios de riesgo y respaldar recomendaciones concretas antes de que ocurra el desvío.',
+            'Modelamiento orientado a estimar escenarios de riesgo y generar recomendaciones para orientar decisiones preventivas',
         },
         {
           id: 'monitoring',
-          title: 'Monitoreo autónomo',
+          title: 'Monitoreo Autónomo',
           description:
-            'Captura y procesamiento sistemático de información con baja intervención humana para sostener la continuidad del dato.',
+            'Integración de hardware y software para la captura automatizada de datos y el monitoreo continuo del entorno acuícola.',
+        },
+        {
+          id: 'hardware',
+          title: 'Ingeniería de Hardware y Robótica',
+          description:
+            'Diseño e Integración Sist. Electrónicos, Robóticos, Sensores, adaptados a entornos acuícolas.',
+        },
+        {
+          id: 'software',
+          title: 'Ingeniería de Software',
+          description:
+            'Diseño de arquitecturas de datos e interfaces para integrar, gestionar y visualizar información que apoye la gestión operativa y técnica.',
         },
       ],
     },
     cycle: {
       title: 'Ciclo de mejora continua',
       subtitle:
-        'Ciclo de mejora continua que transforma datos en apoyo para la toma de decisiones.',
+        'De los datos a las decisiones, y de las decisiones a resultados medibles.',
       returnLabel: 'Retroalimentación',
       outcomesHeading: 'Resultados esperados',
       steps: [
@@ -279,64 +279,64 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
           id: 'measure',
           label: 'Medir',
           description:
-            'Adquisición sistemática y estandarizada de información física, operacional y biológica.',
+            'Capturar datos productivos, biológicos y ambientales.',
         },
         {
           id: 'analyze',
           label: 'Analizar',
           description:
-            'Depuración, integración e interpretación de datos mediante visión artificial e inteligencia artificial.',
+            'Integrar datos e identificar patrones.',
         },
         {
           id: 'anticipate',
           label: 'Predecir',
           description:
-            'Detección temprana de tendencias, anomalías y condiciones de riesgo productivo, sanitario o ambiental.',
+            'Estimar la evolución de variables y anticipar riesgos.',
         },
         {
           id: 'optimize',
           label: 'Optimizar',
           description:
-            'Soporte objetivo para ajustar parámetros operativos y focalizar acciones preventivas con criterio técnico.',
+            'Recomendar ajustes y acciones preventivas.',
         },
         {
           id: 'verify',
           label: 'Verificar',
           description:
-            'Evaluación del efecto real de cada decisión tomada para retroalimentar y calibrar el ciclo.',
+            'Evaluar los resultados y retroalimentar el sistema.',
         },
       ],
       outcomes: [
         {
           id: 'economic',
-          label: 'Valor económico',
-          description: 'Mayor disciplina operativa y uso más eficiente de insumos.',
+          label: 'Valor Económico',
+          description: 'Eficiencia productiva, reducción de pérdidas y costos.',
         },
         {
           id: 'biological',
-          label: 'Valor biológico',
-          description: 'Enfoque preventivo centrado en la salud y bienestar animal.',
+          label: 'Valor Biológico',
+          description: 'Salud y bienestar de los peces.',
         },
         {
           id: 'environmental',
-          label: 'Valor ambiental',
-          description: 'Menor pérdida de alimento e integración responsable con el ecosistema.',
+          label: 'Valor Ambiental',
+          description: 'Uso eficiente de recursos y menor impacto en los ecosistemas marinos.',
         },
       ],
     },
     solutions: {
       title: 'Soluciones',
       subtitle:
-        'Buscamos integrar nuestras soluciones tecnológicas en un único sistema, para anticipar riesgos, optimizar procesos y mejorar la toma de decisiones.',
+        'Buscamos integrar nuestras soluciones tecnológicas y los datos productivos, biológicos y ambientales en un único sistema de inteligencia acuícola para anticipar riesgos, optimizar procesos para la toma de decisiones.',
       bannerAlt:
         'Cardumen de salmones nadando libremente entre algas en aguas cristalinas de un fiordo.',
       statusLabel: 'En desarrollo',
       integratedSystem: {
         title: 'Sistema integrado de inteligencia acuícola',
         outcomes: [
-          { id: 'economic', label: 'Valor económico' },
-          { id: 'biological', label: 'Valor biológico' },
-          { id: 'environmental', label: 'Valor ambiental' },
+          { id: 'economic', label: 'Valor Económico' },
+          { id: 'biological', label: 'Valor Biológico' },
+          { id: 'environmental', label: 'Valor Ambiental' },
         ],
         core: [
           { id: 'analyze', label: 'Analizar' },
@@ -344,37 +344,37 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
           { id: 'decide', label: 'Apoyar decisiones' },
         ],
         inputs: [
+          { id: 'caligus', title: 'Larvas de Caligus', subtitle: 'Red de Monitoreo' },
+          { id: 'srs', title: 'SRS', subtitle: 'Red de Monitoreo' },
           { id: 'fines', title: 'Fino Partido', subtitle: 'Integridad del alimento' },
-          { id: 'caligus', title: 'Larvas de Caligus', subtitle: 'Monitoreo de larvas' },
-          { id: 'srs', title: 'SRS', subtitle: 'Vigilancia sanitaria' },
-          { id: 'microalgae', title: 'FAN', subtitle: 'Riesgo ambiental' },
+          { id: 'microalgae', title: 'FAN', subtitle: 'Red de Monitoreo' },
           { id: 'feeding', title: 'Alimentación Inteligente', subtitle: 'Comportamiento alimentario' },
         ],
       },
       items: [
         {
-          id: 'fines',
-          index: '01',
-          title: 'Fino Partido',
-          focus: 'Calidad de insumo',
-          description:
-            'Visión artificial y sensado para evaluar la integridad del pellet y detectar finos y partículas quebradas.',
-        },
-        {
           id: 'caligus',
-          index: '02',
+          index: '01',
           title: 'Larvas Caligus',
           focus: 'Vigilancia sanitaria',
           description:
-            'Observación automatizada y análisis de datos para apoyar la detección y el seguimiento de larvas de piojo de mar.',
+            'Red de monitoreo autónomo y simultáneo en múltiples centros de cultivo para cuantificar la concentración y distribución de larvas en la columna de agua y anticipar riesgos de infestación a escala territorial.',
         },
         {
           id: 'srs',
-          index: '03',
+          index: '02',
           title: 'SRS',
           focus: 'Gestión biológica',
           description:
-            'Modelos predictivos y variables ambientales para fortalecer la vigilancia preventiva frente a piscirickettsiosis.',
+            'Red de monitoreo autónomo y simultáneo en múltiples centros de cultivo, mediante análisis de ADN ambiental en agua de mar y modelos predictivos para evaluar el riesgo de SRS a escala territorial.',
+        },
+        {
+          id: 'fines',
+          index: '03',
+          title: 'Fino Partido',
+          focus: 'Calidad de insumo',
+          description:
+            'Monitoreo de la velocidad e integridad del pellet para monitorear, controlar y optimizar su transporte y deterioro.',
         },
         {
           id: 'microalgae',
@@ -382,7 +382,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
           title: 'FAN',
           focus: 'Prevención ambiental',
           description:
-            'Monitoreo de microalgas orientado a la detección oportuna de variaciones y alerta temprana ante floraciones algales nocivas.',
+            'Red de monitoreo autónomo y simultáneo en múltiples centros de cultivo para identificar, cuantificar y evaluar la distribución de microalgas en la columna de agua y anticipar riesgos de floraciones algales nocivas a escala territorial.',
         },
         {
           id: 'feeding',
@@ -397,7 +397,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
     contact: {
       title: 'Contacto',
       subtitle:
-        'Conversemos sobre colaboración técnica, líneas de desarrollo o requerimientos de ingeniería aplicada a la acuicultura.',
+        'Desarrollemos juntos soluciones para tus desafíos productivos, sanitarios y ambientales.',
       bgAlt: 'Vista serena de un fiordo austral al amanecer con aguas calmas y montañas nevadas.',
       details: {
         emailLabel: 'Correo directo',
@@ -466,7 +466,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
     },
     hero: {
       kicker: 'Engineering and artificial intelligence for global aquaculture',
-      title: 'Applied Intelligence\nGlobal Aquaculture',
+      title: 'Intelligence applied to\nGlobal Aquaculture',
       subtitle: 'We turn aquaculture data into useful information for decision-making.',
       imageAlt:
         'Norwegian fjord near Melbu framed by misty mountains, overcast sky, and an aquaculture site on calm waters.',
@@ -498,7 +498,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
       ],
     },
     purpose: {
-      title: 'Building the future of aquaculture',
+      title: 'Building the Future for Aquaculture',
       items: [
         {
           id: 'vision',
@@ -529,16 +529,10 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
       hint: 'Select a capability to explore its technical focus.',
       items: [
         {
-          id: 'hardware',
-          title: 'Hardware engineering',
+          id: 'ai',
+          title: 'Artificial intelligence',
           description:
-            'Design and integration of electronics, signal acquisition, and rugged systems suited for marine conditions.',
-        },
-        {
-          id: 'software',
-          title: 'Software engineering',
-          description:
-            'Data architectures, clear interfaces, and visualization tools built for operational and technical teams.',
+            'Training AI models to identify patterns, establish relationships, and make inferences from productive, biological, and environmental data.',
         },
         {
           id: 'vision',
@@ -547,29 +541,35 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
             'Image and video processing to continuously detect, classify, and quantify biological and physical indicators.',
         },
         {
-          id: 'ai',
-          title: 'Artificial intelligence',
-          description:
-            'Machine learning algorithms trained on marine environment data to surface meaningful operational patterns.',
-        },
-        {
           id: 'models',
           title: 'Predictive & prescriptive models',
           description:
-            'Modeling designed to estimate risk scenarios and support concrete recommendations ahead of deviations.',
+            'Modeling aimed at estimating risk scenarios and generating recommendations to guide preventive decisions.',
         },
         {
           id: 'monitoring',
           title: 'Autonomous monitoring',
           description:
-            'Systematic data capture and processing with minimal manual intervention to sustain data continuity.',
+            'Integration of hardware and software for automated data capture and continuous monitoring of the aquaculture environment.',
+        },
+        {
+          id: 'hardware',
+          title: 'Hardware Engineering and Robotics',
+          description:
+            'Design and integration of electronic systems, robotics, and sensors adapted to aquaculture environments.',
+        },
+        {
+          id: 'software',
+          title: 'Software engineering',
+          description:
+            'Design of data architectures and interfaces to integrate, manage, and visualize information supporting operational and technical management.',
         },
       ],
     },
     cycle: {
       title: 'Continuous improvement cycle',
       subtitle:
-        'Continuous improvement cycle that turns data into decision-making support.',
+        'From data to decisions, and from decisions to measurable results.',
       returnLabel: 'Feedback',
       outcomesHeading: 'Target outcomes',
       steps: [
@@ -577,55 +577,55 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
           id: 'measure',
           label: 'Measure',
           description:
-            'Systematic, standardized acquisition of physical, operational, and biological information.',
+            'Capture productive, biological, and environmental data.',
         },
         {
           id: 'analyze',
           label: 'Analyze',
           description:
-            'Data cleansing, integration, and interpretation through computer vision and artificial intelligence.',
+            'Integrate data and identify patterns.',
         },
         {
           id: 'anticipate',
           label: 'Predict',
           description:
-            'Early identification of trends, anomalies, and emerging productive, sanitary, or environmental risks.',
+            'Estimate variable trends and anticipate risks.',
         },
         {
           id: 'optimize',
           label: 'Optimize',
           description:
-            'Objective support to refine operating parameters and prioritize preventive actions.',
+            'Recommend adjustments and preventive actions.',
         },
         {
           id: 'verify',
           label: 'Verify',
           description:
-            'Evaluation of real outcomes from every decision to feed back and recalibrate the cycle.',
+            'Evaluate results and feed back into the system.',
         },
       ],
       outcomes: [
         {
           id: 'economic',
           label: 'Economic value',
-          description: 'Greater operational discipline and efficient use of inputs.',
+          description: 'Productive efficiency, reduced losses, and lower costs.',
         },
         {
           id: 'biological',
           label: 'Biological value',
-          description: 'Preventive focus centered on animal health and welfare.',
+          description: 'Fish health and welfare.',
         },
         {
           id: 'environmental',
           label: 'Environmental value',
-          description: 'Lower feed waste and responsible stewardship of the marine ecosystem.',
+          description: 'Efficient resource use and lower impact on marine ecosystems.',
         },
       ],
     },
     solutions: {
       title: 'Solutions',
       subtitle:
-        'We aim to integrate our technological solutions into a single system to anticipate risks, optimize processes, and improve decision-making.',
+        'We aim to integrate our technological solutions along with productive, biological, and environmental data into a single aquaculture intelligence system to anticipate risks and optimize processes for decision-making.',
       bannerAlt:
         'School of salmon swimming freely over marine kelp in clear cold fjord waters.',
       statusLabel: 'In development',
@@ -642,37 +642,37 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
           { id: 'decide', label: 'Support decisions' },
         ],
         inputs: [
+          { id: 'caligus', title: 'Caligus larvae', subtitle: 'Monitoring Network' },
+          { id: 'srs', title: 'SRS', subtitle: 'Monitoring Network' },
           { id: 'fines', title: 'Fines & broken pellets', subtitle: 'Feed integrity' },
-          { id: 'caligus', title: 'Caligus larvae', subtitle: 'Larvae monitoring' },
-          { id: 'srs', title: 'SRS', subtitle: 'Health surveillance' },
-          { id: 'microalgae', title: 'HABs', subtitle: 'Environmental risk' },
+          { id: 'microalgae', title: 'HABs', subtitle: 'Monitoring Network' },
           { id: 'feeding', title: 'Smart Feeding', subtitle: 'Feeding behavior' },
         ],
       },
       items: [
         {
-          id: 'fines',
-          index: '01',
-          title: 'Fines & broken pellets',
-          focus: 'Feed quality',
-          description:
-            'Computer vision and sensing to assess pellet integrity and detect fines and broken particles.',
-        },
-        {
           id: 'caligus',
-          index: '02',
+          index: '01',
           title: 'Caligus larvae',
           focus: 'Health surveillance',
           description:
-            'Automated observation and data analysis to support sea lice larvae detection and tracking.',
+            'Autonomous, simultaneous monitoring network across multiple farming sites to quantify larvae concentration and distribution in the water column and anticipate infestation risks at a territorial scale.',
         },
         {
           id: 'srs',
-          index: '03',
+          index: '02',
           title: 'SRS',
           focus: 'Biological management',
           description:
-            'Predictive models and environmental indicators to strengthen preventive surveillance of piscirickettsiosis.',
+            'Autonomous, simultaneous monitoring network across multiple farming sites, using environmental DNA analysis in seawater and predictive models to assess SRS risk at a territorial scale.',
+        },
+        {
+          id: 'fines',
+          index: '03',
+          title: 'Fines & broken pellets',
+          focus: 'Feed quality',
+          description:
+            'Monitoring of pellet velocity and integrity to track, control, and optimize transport and degradation.',
         },
         {
           id: 'microalgae',
@@ -680,7 +680,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
           title: 'HABs',
           focus: 'Environmental prevention',
           description:
-            'Microalgae monitoring oriented toward timely detection of shifts and early awareness of harmful algal blooms.',
+            'Autonomous, simultaneous monitoring network across multiple farming sites to identify, quantify, and evaluate microalgae distribution in the water column and anticipate harmful algal bloom risks at a territorial scale.',
         },
         {
           id: 'feeding',
@@ -695,7 +695,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
     contact: {
       title: 'Contact',
       subtitle:
-        'Let us discuss technical collaborations, development initiatives, or applied engineering inquiries for aquaculture.',
+        'Let us develop solutions together for your productive, sanitary, and environmental challenges.',
       bgAlt: 'Tranquil southern fjord at dawn with calm deep water and snow-dusted peaks.',
       details: {
         emailLabel: 'Direct email',

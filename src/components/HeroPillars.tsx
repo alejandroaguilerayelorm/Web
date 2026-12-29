@@ -51,7 +51,7 @@ export function HeroPillars({ content }: HeroPillarsProps) {
             <h1 className="max-w-4xl whitespace-pre-line text-balance text-[clamp(1.35rem,4vw,3.5rem)] font-bold leading-[1.08] tracking-[-0.025em] text-[#0B2540]">
               {content.hero.title}
             </h1>
-            <p className="mt-1.5 max-w-2xl text-balance text-[clamp(0.75rem,1.5vw,1.2rem)] font-medium leading-relaxed text-[#133557] sm:mt-3">
+            <p className="mt-1.5 max-w-2xl text-balance text-[clamp(0.75rem,1.5vw,1.2rem)] font-bold leading-relaxed text-[#133557] sm:mt-3">
               {content.hero.subtitle}
             </p>
           </div>
