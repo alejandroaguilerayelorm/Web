@@ -4,7 +4,15 @@
  */
 
 import { useEffect, useState } from 'react';
+import {
+  type ConsentStatus,
+  disableAnalytics,
+  enableAnalytics,
+  getStoredConsent,
+  saveStoredConsent,
+} from './analytics/ga4';
 import { CapabilitiesSection } from './components/CapabilitiesSection';
+import { ConsentBanner } from './components/ConsentBanner';
 import { ContactSection } from './components/ContactSection';
 import { CycleSection } from './components/CycleSection';
 import { HeroPillars } from './components/HeroPillars';
@@ -42,6 +50,8 @@ function getInitialLanguage(): Language {
 
 export default function App() {
   const [lang, setLang] = useState<Language>(getInitialLanguage);
+  const [consent, setConsent] = useState<ConsentStatus | null>(() => getStoredConsent());
+  const [privacyOpen, setPrivacyOpen] = useState<boolean>(() => getStoredConsent() === null);
   const content = SITE_CONTENT[lang];
 
   useEffect(() => {
@@ -65,6 +75,27 @@ export default function App() {
     setMeta('meta[name="twitter:description"]', content.meta.description);
   }, [lang, content.meta.title, content.meta.description]);
 
+  useEffect(() => {
+    if (consent === 'granted') {
+      enableAnalytics(lang);
+    } else if (consent === 'denied') {
+      disableAnalytics();
+    }
+  }, [consent, lang]);
+
+  const handleAcceptConsent = () => {
+    saveStoredConsent('granted');
+    setConsent('granted');
+    setPrivacyOpen(false);
+  };
+
+  const handleDeclineConsent = () => {
+    saveStoredConsent('denied');
+    disableAnalytics();
+    setConsent('denied');
+    setPrivacyOpen(false);
+  };
+
   return (
     <div className="min-h-screen bg-white text-[#0B2540]">
       <Navbar lang={lang} onChangeLang={setLang} content={content} />
@@ -74,8 +105,20 @@ export default function App() {
         <CapabilitiesSection content={content} />
         <SolutionsSection content={content} />
         <CycleSection content={content} />
-        <ContactSection content={content} />
+        <ContactSection
+          lang={lang}
+          content={content}
+          onOpenPrivacyPreferences={() => setPrivacyOpen(true)}
+        />
       </main>
+      <ConsentBanner
+        lang={lang}
+        open={privacyOpen}
+        consent={consent}
+        onAccept={handleAcceptConsent}
+        onDecline={handleDeclineConsent}
+        onClose={() => setPrivacyOpen(false)}
+      />
     </div>
   );
 }

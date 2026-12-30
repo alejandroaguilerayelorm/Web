@@ -1,10 +1,17 @@
-import type { SiteContent } from '../content/siteContent';
+import type { Language, SiteContent } from '../content/siteContent';
+import { CONSENT_COPY } from './ConsentBanner';
 
 interface ContactSectionProps {
+  lang: Language;
   content: SiteContent;
+  onOpenPrivacyPreferences: () => void;
 }
 
-export function ContactSection({ content }: ContactSectionProps) {
+export function ContactSection({
+  lang,
+  content,
+  onOpenPrivacyPreferences,
+}: ContactSectionProps) {
   const telHref = `tel:${content.contactPhone.replace(/\s+/g, '')}`;
 
   return (
@@ -31,6 +38,16 @@ export function ContactSection({ content }: ContactSectionProps) {
           <p className="mt-4 max-w-3xl text-balance text-[15px] font-bold leading-relaxed text-white">
             {content.contact.subtitle}
           </p>
+        </div>
+
+        <div className="mt-5 flex justify-center">
+          <button
+            type="button"
+            onClick={onOpenPrivacyPreferences}
+            className="cursor-pointer text-xs font-medium text-[#A9C4D4] underline-offset-4 transition-colors hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7CE8EC]"
+          >
+            {CONSENT_COPY[lang].reopenLink}
+          </button>
         </div>
       </div>
     </section>
